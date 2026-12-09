@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --school-primary: #0B1F3A;
+  --school-accent: #1D4ED8;
+  --school-sky: #38BDF8;
+  --school-slate: #F1F5F9;
+  --school-white: #FFFFFF;
+  --school-gradient: linear-gradient(115deg, var(--school-primary) 0%, var(--school-accent) 65%, var(--school-sky) 100%);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0F172A;
+    background-color: var(--school-white);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-school-gradient {
+  background-image: var(--school-gradient);
+}
+
+.bg-school-primary {
+  background-color: var(--school-primary);
+}
+
+.bg-school-accent {
+  background-color: var(--school-accent);
+}
+
+.text-school-primary {
+  color: var(--school-primary);
+}
+
+.text-school-accent {
+  color: var(--school-accent);
+}
+
+.glass-header {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card-elevated {
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 8px 24px -12px rgba(11, 31, 58, 0.08);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.card-elevated:hover {
+  box-shadow: 0 4px 10px rgba(11, 31, 58, 0.06), 0 16px 32px -12px rgba(29, 78, 216, 0.14);
+}
+
+/* Phase 10.1A — Wide-Angle Full-Width Landscape Hero Proportions */
+.hero-wide-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 76vw, 320px);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .hero-wide-stage {
+    height: clamp(360px, 48vw, 400px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-wide-stage {
+    height: clamp(420px, 34vw, 480px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-wide-stage {
+    height: clamp(480px, 34.5vw, 560px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ZENPRO Website Sekolah Professional",
+  "description": "Official School Website & Integrated Content Management System for SMK AL IHSAN KRIAN (ZENPRO for Education).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

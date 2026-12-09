@@ -1,0 +1,19 @@
+# ZENPRO Website Sekolah Professional — Cloudflare Tunnel Example Configuration
+# Copy to /etc/cloudflared/config.yml on your Ubuntu Server VM (Proxmox)
+# Allows secure HTTPS publishing without opening inbound router/firewall ports.
+
+tunnel: REPLACE_WITH_YOUR_TUNNEL_UUID
+credentials-file: /etc/cloudflared/REPLACE_WITH_YOUR_TUNNEL_UUID.json
+
+ingress:
+  - hostname: smkalihsankrian.sch.id
+    service: http://127.0.0.1:3000
+    originRequest:
+      noTLSVerify: false
+      connectTimeout: 10s
+      httpHostHeader: smkalihsankrian.sch.id
+  - hostname: www.smkalihsankrian.sch.id
+    service: http://127.0.0.1:3000
+    originRequest:
+      connectTimeout: 10s
+  - service: http_status:404

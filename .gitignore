@@ -1,0 +1,48 @@
+# Dependencies & build outputs
+node_modules/
+build/
+dist/
+coverage/
+
+# Environment & local configuration (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# AI Studio & browser verification artifacts
+.aistudio/
+.playwright-cli/
+
+# Local databases, runtime storage, user uploads, backups & exports
+# (prisma/migrations/ MUST remain tracked!)
+data/
+storage/
+uploads/
+backups/
+exports/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.sql.gz
+*.tar.gz
+!prisma/migrations/**/*.sql
+
+# Certificates, private keys & tunnel credentials
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+cloudflared-config.yml
+
+# Logs & OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
